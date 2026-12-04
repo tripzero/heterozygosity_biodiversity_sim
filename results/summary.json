@@ -1,0 +1,659 @@
+{
+ "panmictic_K1000_H_at": {
+  "1": 0.9937880908417145,
+  "2": 0.7575948355504813,
+  "3": 0.6861774536569532,
+  "5": 0.6402853509917418,
+  "10": 0.6226184978950733,
+  "6250": 0.027279895358154612
+ },
+ "panmictic_K1000_max_species": 1.0,
+ "star_t50_gens": {
+  "25": 32.333333333333336,
+  "50": 60.0,
+  "100": 114.66666666666667,
+  "200": 248.0,
+  "400": 504.0
+ },
+ "star_tall_gens": {
+  "25": 41.0,
+  "50": 70.0,
+  "100": 152.0,
+  "200": 282.6666666666667,
+  "400": 504.0
+ },
+ "star_t50_slope_gens_per_individual": 1.2503225806451612,
+ "star_tall_slope_gens_per_individual": 1.3037341153470188,
+ "max_deme_size_for_species_in_4500yr": {
+  "elephant (25 yr)": 143.96284829721364,
+  "mouse, wild (0.72 yr)": 4998.710010319917,
+  "mouse, best case (0.25 yr)": 14396.284829721362
+ },
+ "hierarchical_n50": {
+  "2": {
+   "true_tree_corr_end": 0.8842141422774734,
+   "clade_recovery_end": 0.8555555555555556,
+   "RI_end": 0.3355853183399284,
+   "RI_null_end": 0.20026096019407102,
+   "CI_end": 0.15089840498388205,
+   "CI_null_end": 0.12864931220327006,
+   "resolution_end": 0.0868540882108602,
+   "delta_end": 0.22512962394364155,
+   "species_end": 32.0,
+   "H_within_at_last_split": 0.4841436475380274,
+   "gens": 313
+  },
+  "10": {
+   "true_tree_corr_end": 0.9646397685827871,
+   "clade_recovery_end": 1.0,
+   "RI_end": 0.462054512371328,
+   "RI_null_end": 0.20000652632324192,
+   "CI_end": 0.18455740669172013,
+   "CI_null_end": 0.13200767113737139,
+   "resolution_end": 0.15401804559049634,
+   "delta_end": 0.10184395830800748,
+   "species_end": 32.0,
+   "H_within_at_last_split": 0.34077046084753587,
+   "gens": 353
+  },
+  "30": {
+   "true_tree_corr_end": 0.9692139342481522,
+   "clade_recovery_end": 1.0,
+   "RI_end": 0.6846374490396506,
+   "RI_null_end": 0.20607643847501408,
+   "CI_end": 0.2739295297295416,
+   "CI_null_end": 0.130219291519965,
+   "resolution_end": 0.24748664059726788,
+   "delta_end": 0.044285826081259715,
+   "species_end": 32.0,
+   "H_within_at_last_split": 0.15290014087559603,
+   "gens": 453
+  },
+  "60": {
+   "true_tree_corr_end": 0.949164213311021,
+   "clade_recovery_end": 1.0,
+   "RI_end": 0.8690524956320148,
+   "RI_null_end": 0.22783396335225978,
+   "CI_end": 0.45398433347919775,
+   "CI_null_end": 0.1231991466803151,
+   "resolution_end": 0.2863304753749868,
+   "delta_end": 0.02383622076275778,
+   "species_end": 30.666666666666668,
+   "H_within_at_last_split": 0.045351105331599494,
+   "gens": 603
+  },
+  "star_n50": {
+   "RI_end": 0.2227383338203881,
+   "RI_null_end": 0.19761041365866835,
+   "resolution_end": 0.0362709974655128,
+   "delta_end": 0.5007870499186192,
+   "CI_end": 0.2430708533939185,
+   "CI_null_end": 0.2372711224779714
+  }
+ },
+ "recombination": {
+  "0.0": {
+   "t50": 66.66666666666667,
+   "species_end": 16.0,
+   "H_within_gen100": 0.21369516813244652,
+   "star_delta_end": 0.43533915110632426,
+   "hier_true_corr_end": 0.6638186401651409,
+   "hier_clade_recovery_end": 0.2888888888888889,
+   "hier_RI_end": 0.4901906934738802,
+   "hier_RI_null_end": 0.1919277249866158
+  },
+  "0.1": {
+   "t50": 63.333333333333336,
+   "species_end": 16.0,
+   "H_within_gen100": 0.20242726193162885,
+   "star_delta_end": 0.45174193296776005,
+   "hier_true_corr_end": 0.8625352905810093,
+   "hier_clade_recovery_end": 0.8333333333333334,
+   "hier_RI_end": 0.46806764687942315,
+   "hier_RI_null_end": 0.2027999728993454
+  },
+  "0.5": {
+   "t50": 60.0,
+   "species_end": 16.0,
+   "H_within_gen100": 0.2112993989653075,
+   "star_delta_end": 0.4717381984748461,
+   "hier_true_corr_end": 0.937926782169033,
+   "hier_clade_recovery_end": 0.9555555555555556,
+   "hier_RI_end": 0.4576290393579241,
+   "hier_RI_null_end": 0.20243351301190157
+  },
+  "1.0": {
+   "t50": 60.0,
+   "species_end": 16.0,
+   "H_within_gen100": 0.20409681275053013,
+   "star_delta_end": 0.49502856071956486,
+   "hier_true_corr_end": 0.9584502405743743,
+   "hier_clade_recovery_end": 1.0,
+   "hier_RI_end": 0.46356535053765335,
+   "hier_RI_null_end": 0.20355697180364252
+  },
+  "3.0": {
+   "t50": 60.0,
+   "species_end": 16.0,
+   "H_within_gen100": 0.2127099153129913,
+   "star_delta_end": 0.4927684329629302,
+   "hier_true_corr_end": 0.9649218818452189,
+   "hier_clade_recovery_end": 1.0,
+   "hier_RI_end": 0.46300990685812976,
+   "hier_RI_null_end": 0.2033322451452455
+  },
+  "free": {
+   "t50": 60.0,
+   "species_end": 16.0,
+   "H_within_gen100": 0.2066379900382916,
+   "star_delta_end": 0.4786297508386593,
+   "hier_true_corr_end": 0.9772078155411036,
+   "hier_clade_recovery_end": 1.0,
+   "hier_RI_end": 0.46283588504601464,
+   "hier_RI_null_end": 0.20447049153552474
+  },
+  "1chrom_norec": {
+   "species_end": 3.0,
+   "species_end_each": [
+    4.0,
+    3.0,
+    2.0
+   ],
+   "t50": 202.66666666666666
+  }
+ },
+ "density_t50": {
+  "mpc25": 60.0,
+  "mpc100": 60.0,
+  "mpc400": 60.0,
+  "four_allele": 70.0
+ },
+ "abs_fixed_diff_end_star_n50_by_founder_het": {
+  "0.0001": 166503.09375,
+  "0.001": 1665030.9375,
+  "0.01": 16650309.375,
+  "0.1": 166503093.75000003
+ },
+ "star_n50_fixed_diff_fraction_end": 0.3523875,
+ "assortative": {
+  "dmax0.0": {
+   "max_species": 1.0,
+   "species_end": 1.0,
+   "N_end": 300.0,
+   "H_end": 0.3442975144736239,
+   "clusters_end": 1.0
+  },
+  "dmax0.28": {
+   "max_species": 2.0,
+   "species_end": 1.0,
+   "N_end": 300.0,
+   "H_end": 0.26456565929788406,
+   "clusters_end": 1.0
+  },
+  "dmax0.25": {
+   "max_species": 3.0,
+   "species_end": 1.0,
+   "N_end": 300.0,
+   "H_end": 0.1892455630493024,
+   "clusters_end": 1.0
+  },
+  "dmax0.22": {
+   "max_species": 1.0,
+   "species_end": 1.0,
+   "N_end": 8.0,
+   "H_end": 0.7692766683038178,
+   "clusters_end": 0.0
+  },
+  "dmax0.2": {
+   "max_species": 1.0,
+   "species_end": 1.0,
+   "N_end": 8.0,
+   "H_end": 0.7692766683038178,
+   "clusters_end": 0.0
+  }
+ },
+ "het_selection": {
+  "hetsel0.0": {
+   "H_gen10": 0.6204323016433109,
+   "H_end": 0.3264384514568001,
+   "N_min": 2.0
+  },
+  "hetsel1.0": {
+   "H_gen10": 0.6082076402191081,
+   "H_end": 0.3042174530362604,
+   "N_min": 2.0
+  },
+  "hetsel3.0": {
+   "H_gen10": 0.5856341869140035,
+   "H_end": 0.27488692576536616,
+   "N_min": 2.0
+  }
+ },
+ "species_runs": {
+  "elephant": {
+   "elephant_pan_K1000": {
+    "H_end": 0.573228005628046,
+    "species_end": 1.0,
+    "max_possible": 1,
+    "frac_pairs_isolated_end": 0.0,
+    "years_to_half_pairs": null
+   },
+   "elephant_star_n25": {
+    "H_end": 0.018354940140958287,
+    "species_end": 16.0,
+    "max_possible": 16,
+    "frac_pairs_isolated_end": 1.0,
+    "years_to_half_pairs": 800.0
+   },
+   "elephant_star_n50": {
+    "H_end": 0.10309290712687695,
+    "species_end": 16.0,
+    "max_possible": 16,
+    "frac_pairs_isolated_end": 1.0,
+    "years_to_half_pairs": 1550.0
+   },
+   "elephant_star_n100": {
+    "H_end": 0.2434950910720092,
+    "species_end": 16.0,
+    "max_possible": 16,
+    "frac_pairs_isolated_end": 1.0,
+    "years_to_half_pairs": 2800.0
+   },
+   "elephant_star_n200": {
+    "H_end": 0.37339939969878017,
+    "species_end": 1.0,
+    "max_possible": 16,
+    "frac_pairs_isolated_end": 0.008333333333333333,
+    "years_to_half_pairs": NaN
+   },
+   "elephant_hier_iv30_n50": {
+    "true_tree_corr_end": 0.9760867455646194,
+    "clade_recovery_end": 1.0,
+    "RI_end": 0.7015141307579617,
+    "RI_null_end": 0.2054002906845125,
+    "species_end": 16.0,
+    "H_end": 0.08222780376790885,
+    "split_every_years": 750.0,
+    "deme_size": 50
+   }
+  },
+  "mouse": {
+   "mouse_pan_K1000": {
+    "H_end": 0.028342688170399154,
+    "species_end": 1.0,
+    "max_possible": 1,
+    "frac_pairs_isolated_end": 0.0,
+    "years_to_half_pairs": null
+   },
+   "mouse_star_n100": {
+    "H_end": 0.0,
+    "species_end": 16.0,
+    "max_possible": 16,
+    "frac_pairs_isolated_end": 1.0,
+    "years_to_half_pairs": 84.96
+   },
+   "mouse_star_n400": {
+    "H_end": 0.0003104138242688679,
+    "species_end": 16.0,
+    "max_possible": 16,
+    "frac_pairs_isolated_end": 1.0,
+    "years_to_half_pairs": 339.84
+   },
+   "mouse_star_n1000": {
+    "H_end": 0.02703184207596386,
+    "species_end": 8.0,
+    "max_possible": 8,
+    "frac_pairs_isolated_end": 1.0,
+    "years_to_half_pairs": 835.92
+   },
+   "mouse_hier_iv1000_n200": {
+    "true_tree_corr_end": 0.8262483236697072,
+    "clade_recovery_end": 0.7888888888888889,
+    "RI_end": 0.9992726659438814,
+    "RI_null_end": 0.3161509391239982,
+    "species_end": 3.6666666666666665,
+    "H_end": 0.0,
+    "split_every_years": 720.0,
+    "deme_size": 200
+   }
+  }
+ },
+ "cat_kind": {
+  "cat_pan_K1000": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.39717107113657796,
+    "fold_drop": 5.035613480802196,
+    "species": 1.0
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.6621821267105796,
+    "fold_drop": 3.0203170990662236,
+    "species": 1.0
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.7590022366721985,
+    "fold_drop": 2.635038348198926,
+    "species": 1.0
+   }
+  },
+  "cat_hier32_iv10_n150": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.0006981332954737098,
+    "fold_drop": 2864.78243190353,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1771719720728795,
+    "deme_RI": 0.4085497768045599,
+    "deme_RI_null": 0.2027804505555971,
+    "deme_clade_recovery": 0.9666666666666668,
+    "deme_true_tree_corr": 0.9513896533986808
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.019100499246069064,
+    "fold_drop": 104.70930493670764,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1763722539575865,
+    "deme_RI": 0.4097817108447582,
+    "deme_RI_null": 0.20301926126710754,
+    "deme_clade_recovery": 0.9777777777777779,
+    "deme_true_tree_corr": 0.9524226369962582
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.045810884425196985,
+    "fold_drop": 43.65774695456341,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1755890270310634,
+    "deme_RI": 0.4106367650110776,
+    "deme_RI_null": 0.20217098487910748,
+    "deme_clade_recovery": 0.9777777777777779,
+    "deme_true_tree_corr": 0.9544112231811971
+   }
+  },
+  "cat_hier32_iv10_n50": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.0,
+    "fold_drop": 999999999.9999999,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1302109468339308,
+    "deme_RI": 0.47214123021902116,
+    "deme_RI_null": 0.20144441838879645,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9524402470341397
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 8.094544277157197e-07,
+    "fold_drop": 2470800.0,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1302111820489846,
+    "deme_RI": 0.47214123021902116,
+    "deme_RI_null": 0.20231364078973582,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9524406379408371
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.0001168168044131471,
+    "fold_drop": 17120.82444000592,
+    "species": 32.0,
+    "mean_divergence_pct": 1.130182877837515,
+    "deme_RI": 0.4721540266664668,
+    "deme_RI_null": 0.2015046932333039,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9524636621643516
+   }
+  },
+  "cat_hier32_iv10_n500": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.08804165503051756,
+    "fold_drop": 22.716519803117595,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1638080079525093,
+    "deme_RI": 0.3854030208921513,
+    "deme_RI_null": 0.20075895915678527,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9540865597862334
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.24863795410857487,
+    "fold_drop": 8.043824230980613,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1366791523857527,
+    "deme_RI": 0.39291915684057505,
+    "deme_RI_null": 0.20149907433868025,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9635609317123595
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.32737404845112655,
+    "fold_drop": 6.109219742561783,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1116923552307347,
+    "deme_RI": 0.3957056980518462,
+    "deme_RI_null": 0.19998774302707398,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9686228155139235
+   }
+  },
+  "cat_hier32_iv50_n150": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.0005803073093283621,
+    "fold_drop": 3446.449782469165,
+    "species": 32.0,
+    "mean_divergence_pct": 1.091916973441856,
+    "deme_RI": 0.5887833119597419,
+    "deme_RI_null": 0.20642946215413824,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9741949422553762
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.018937423977481414,
+    "fold_drop": 105.61098501983216,
+    "species": 32.0,
+    "mean_divergence_pct": 1.0913894078554363,
+    "deme_RI": 0.5880502910373072,
+    "deme_RI_null": 0.20332953154051958,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.974500395507513
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.046738569766089456,
+    "fold_drop": 42.791210985045446,
+    "species": 32.0,
+    "mean_divergence_pct": 1.0905778331591,
+    "deme_RI": 0.58790837684983,
+    "deme_RI_null": 0.2040443992691879,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9747044200056735
+   }
+  },
+  "cat_hier32_iv50_n50": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.0,
+    "fold_drop": 999999999.9999999,
+    "species": 32.0,
+    "mean_divergence_pct": 0.9177268145161294,
+    "deme_RI": 0.8241635935768582,
+    "deme_RI_null": 0.21969210648206508,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9578917432055968
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 1.73182639449506e-05,
+    "fold_drop": 115485.01664816872,
+    "species": 32.0,
+    "mean_divergence_pct": 0.9177314012096778,
+    "deme_RI": 0.8241635935768582,
+    "deme_RI_null": 0.22026632739107863,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9578925081369182
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.00017300725121110702,
+    "fold_drop": 11560.209101059925,
+    "species": 32.0,
+    "mean_divergence_pct": 0.9176889710274792,
+    "deme_RI": 0.8242261800278339,
+    "deme_RI_null": 0.22008768558417802,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9579046374265595
+   }
+  },
+  "cat_hier32_iv50_n500": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.08961329083368856,
+    "fold_drop": 22.31811800898773,
+    "species": 32.0,
+    "mean_divergence_pct": 1.1310508285730287,
+    "deme_RI": 0.43950622370935744,
+    "deme_RI_null": 0.2047352953527926,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9685234017147086
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.25191398194553083,
+    "fold_drop": 7.939217920950663,
+    "species": 32.0,
+    "mean_divergence_pct": 1.098269300515233,
+    "deme_RI": 0.44213199125287117,
+    "deme_RI_null": 0.20290766630002333,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9754805746916255
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.32979636279793856,
+    "fold_drop": 6.064348263371755,
+    "species": 32.0,
+    "mean_divergence_pct": 1.0726953752240145,
+    "deme_RI": 0.4514574191589533,
+    "deme_RI_null": 0.20225395559553458,
+    "deme_clade_recovery": 1.0,
+    "deme_true_tree_corr": 0.9784328860657232
+   }
+  },
+  "cat_star37_n150": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.0007630410939024257,
+    "fold_drop": 2621.0908114678173,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2664697771845923
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.026570665212307235,
+    "fold_drop": 75.27097963183934,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2659899139880624
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.06647282337229242,
+    "fold_drop": 30.087483854847836,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2636836938790643
+   }
+  },
+  "cat_star37_n50": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.0,
+    "fold_drop": 999999999.9999999,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2632563118674234
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 7.648748603886085e-06,
+    "fold_drop": 261480.68181818185,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2632528083639194
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.00021376001507933157,
+    "fold_drop": 9356.286765126542,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2631620870870872
+   }
+  },
+  "cat_star37_n500": {
+   "2 yr (Frello)": {
+    "gens": 2183,
+    "het_pct": 0.13361995458246448,
+    "fold_drop": 14.967824276318595,
+    "species": 37.0,
+    "mean_divergence_pct": 1.2573080772439107
+   },
+   "3.8 yr (domestic cat)": {
+    "gens": 1149,
+    "het_pct": 0.37581411591869496,
+    "fold_drop": 5.3217798780945405,
+    "species": 37.0,
+    "mean_divergence_pct": 1.1911224874874875
+   },
+   "5 yr (lion, tiger)": {
+    "gens": 873,
+    "het_pct": 0.49407436060359083,
+    "fold_drop": 4.047973664443305,
+    "species": 37.0,
+    "mean_divergence_pct": 1.1384319990824157
+   }
+  }
+ },
+ "cat_kind_Ne_needed_for_modern_het": {
+  "2 yr (Frello)": {
+   "0.049-0.073%": [
+    329.63865982188133,
+    294.210252700051
+   ],
+   "0.048-0.058%": [
+    308.22270830119504,
+    292.58374028827785
+   ]
+  },
+  "3.8 yr (domestic cat)": {
+   "0.049-0.073%": [
+    173.4940314852007,
+    154.8475014210795
+   ],
+   "0.048-0.058%": [
+    162.22247805326055,
+    153.99144225698836
+   ]
+  },
+  "5 yr (lion, tiger)": {
+   "0.049-0.073%": [
+    131.85546392875253,
+    117.68410108002041
+   ],
+   "0.048-0.058%": [
+    123.28908332047801,
+    117.03349611531114
+   ]
+  }
+ },
+ "generation_budget_4500yr": {
+  "elephant (25 yr)": 180.0,
+  "mouse, wild (0.72 yr)": 6250.0,
+  "mouse, best case (0.25 yr)": 18000.0
+ }
+}
