@@ -394,3 +394,7 @@ lineages with tiger- and lion-like heterozygosity. Three things it cannot give b
 - Segura J. et al. 2013. Evolution of recombination in eutherian mammals. *Proc R Soc B*.
 - Palkopoulou E. et al. 2018. A comprehensive genomic history of extinct and living elephants.
   *PNAS* (genome size 3.2 Gb).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
