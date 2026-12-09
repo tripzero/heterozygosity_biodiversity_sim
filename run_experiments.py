@@ -17,6 +17,8 @@ Experiments
               (2 / 3.8 / 5 yr per generation = 2,183 / 1,149 / 873 generations); 37 or 32 lineages
   species     mouse-like and elephant-like genomes run for 4,500 years each
               (elephant 25 yr/generation = 180 generations; mouse 0.72 yr = 6,250 generations)
+  elephant50  elephant-like genome, 50 isolated herds founded at generation 3 (one per fossil
+              Elephantidae species), herd size 50..200, 180 generations = 4,500 years
 """
 import os
 import sys
@@ -122,6 +124,13 @@ def jobs_for(name):
                           n_levels=5, split_interval=iv, first_split=3, deme_size=n, n_found=10,
                           n_generations=budget, checkpoints=cps, seed=1300 + s,
                           trees_at=[budget] if s == 0 else None)))
+    if name == "elephant50":
+        cps = sorted(set(default_checkpoints(180, 45)) | {180})
+        for n in (50, 100, 140, 200):
+            for s in range(3):
+                J.append((name, f"elephant_star50_n{n}_s{s}", SimConfig(genome=elephant_like(),
+                          scenario="star", n_demes=50, deme_size=n, n_found=10, g_split=3,
+                          n_generations=180, checkpoints=cps, seed=1200 + s)))
     if name == "cat":
         NG = 2183
         cps = sorted(set(default_checkpoints(NG, 45)) | {873, 1149, NG})

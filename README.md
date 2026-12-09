@@ -43,7 +43,7 @@ python3 make_figures.py                  # figures/ and results/summary.json
 ```
 
 `run_experiments.py` takes experiment names: `panmictic star hier recomb density alleles
-assortative hetsel species cat`. Finished runs are cached in `results/<experiment>/` and skipped
+assortative hetsel species cat elephant50`. Finished runs are cached in `results/<experiment>/` and skipped
 on a re-run; delete a file to redo it. Set `NPROC` to change the number of worker processes.
 
 To try your own setting:
