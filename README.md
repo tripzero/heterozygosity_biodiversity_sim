@@ -6,7 +6,8 @@ many distinct, nested groups, and how fast?** The framing is the "created hetero
 (Jeanson & Lisle 2016): many species descend from one pair within about 4,500 years.
 
 Everything starts from **one diploid pair**. Offspring get chromosomes by meiosis with real
-crossing-over. There is no mutation. Optional extras: migration, assortative mating and a
+crossing-over. The main runs have no mutation; a second set adds it at published rates
+([With mutation](#with-mutation-december-2026-rerun)). Optional extras: migration, assortative mating and a
 penalty on very high individual heterozygosity.
 
 Short answer:
@@ -30,6 +31,11 @@ isolated within the first few generations and held near 150 breeding cats ever s
 the lineages differ from each other at only 1.1–1.3% of sites, not the founder's 2%
 ([details](#the-cat-kind-after-jeanson--lisle-2016)).
 
+Adding mutation at published rates changes little: a typical gene ends up with about 10–40
+versions across the whole cat kind and 1–2 inside each species, against about 50 inside a
+species for a typical human gene today
+([details](#with-mutation-december-2026-rerun)).
+
 ---
 
 ## How to run
@@ -39,11 +45,12 @@ pip install -r requirements.txt          # numpy, scipy, numba, matplotlib
 python3 run_minimal.py                   # smoke test, 3 small scenarios, ~15 s
 python3 run_experiments.py               # core experiments (about 1 h on 4 cores)
 python3 run_experiments.py species cat   # mouse / elephant / cat runs (about 1.5 h)
+python3 run_experiments.py mut_cat mut_species mut_rates   # with mutation (about 3 h)
 python3 make_figures.py                  # figures/ and results/summary.json
 ```
 
 `run_experiments.py` takes experiment names: `panmictic star hier recomb density alleles
-assortative hetsel species cat elephant50`. Finished runs are cached in `results/<experiment>/` and skipped
+assortative hetsel species cat elephant50 mut_cat mut_species mut_rates`. Finished runs are cached in `results/<experiment>/` and skipped
 on a re-run; delete a file to redo it. Set `NPROC` to change the number of worker processes.
 
 To try your own setting:
@@ -55,7 +62,7 @@ from recsim.genomes import cat_like, mouse_like, elephant_like
 
 g = cat_like(founder_het=0.02)                      # or GenomeConfig(n_chrom=20, map_length_M=1.0, ...)
 cfg = SimConfig(genome=g, scenario="star", n_demes=37, deme_size=150, n_found=10,
-                n_generations=1149, verbose=True)
+                n_generations=1149, verbose=True)   # add mut_rate=0.86e-8 for mutation
 out = run(cfg)        # out["history"] is a list of per-checkpoint metric dicts
 ```
 
@@ -66,12 +73,13 @@ out = run(cfg)        # out["history"] is a list of per-checkpoint metric dicts
 | `recsim/core.py` | genomes, founders, meiosis with crossing-over (numba), Wright–Fisher reproduction with two sexes, splits and migration |
 | `recsim/metrics.py` | heterozygosity, fixed differences, operational species, UPGMA, cophenetic correlation, quartet tests, Fitch CI/RI with a shuffled null, true-tree comparison |
 | `recsim/scenarios.py` | `SimConfig` and `run()`: panmictic, star and hierarchical scenarios |
+| `recsim/mutation.py` | optional neutral mutation in 10 kb gene windows, and counts of gene versions |
 | `recsim/genomes.py` | mouse-like, elephant-like and cat-like chromosome sets and map lengths |
 | `run_minimal.py` | the minimal fast version |
 | `run_experiments.py` | all experiment grids |
-| `make_figures.py` | figures 1–8 and `results/summary.json` |
+| `make_figures.py` | figures 1–9 and `results/summary.json` |
 | `results/` | one JSON per run (metrics over time), a few `_trees.npz` distance matrices, `summary.json` |
-| `figures/` | the eight figures described below |
+| `figures/` | the nine figures described below |
 
 ## Model
 
@@ -340,6 +348,131 @@ lineages with tiger- and lion-like heterozygosity. Three things it cannot give b
 3. any nesting beyond the order in which the lineages were separated, and only for splits made
    before each lineage fixed (in the first few hundred years for lineages of 150).
 
+## With mutation (December 2026 rerun)
+
+**Short answer.** At published mutation rates, mutation adds almost nothing in 4,500 years. A
+typical gene in the cat kind goes from at most 4 versions to about **10–40 versions across all
+37 species together**, and stays at **1–2 versions inside each species**. Today a typical human
+gene has about 50 versions in 57 people, and HLA-B has over 11,000. Getting there in 4,365
+years would take a mutation rate several hundred to a thousand times the measured one.
+
+The recombination-only results above are unchanged. These runs are new and live in
+`results/mut_cat/`, `results/mut_species/` and `results/mut_rates/`.
+
+### How mutation was added
+
+- **Neutral, infinite sites.** Each new mutation is at a new site and has no effect on fitness.
+- **Gene windows.** 500 windows of 10 kb (5 Mb in all) are placed at random marker positions.
+  A window is short enough that it is inherited whole, so a "version" of a gene is one founder
+  copy plus whatever new mutations it has picked up. The founders' 4 copies are the starting
+  versions.
+- **Counting versions.** At each checkpoint, 100 animals per lineage (200 gene copies) are
+  sampled, and distinct 10 kb sequences are counted per window, inside each lineage and across
+  the whole kind (37 lineages = 7,400 copies).
+- **Checks.** Test runs at high rates match theory: diversity inside a population ≈ 4Nu,
+  divergence between isolated populations ≈ 2ut, and substitutions per lineage ≈ u(t − 4N).
+- Species are still called from the founder markers, as before, so the species counts can be
+  compared directly. Mutation is not allowed together with migration or selection in this
+  version.
+
+| Animal | Rate per site per generation | Source |
+|---|---|---|
+| Cat | 0.86 × 10⁻⁸ | Wang et al. 2022, 11 cat trios (95% CI 0.75–0.97) |
+| Mouse | 0.54 × 10⁻⁸ | Uchimura et al. 2015 (Lindsay et al. 2019: 0.39, range 0.35–0.54) |
+| Elephant | 1.26 × 10⁻⁸ (proxy) | No pedigree estimate exists. Palkopoulou et al. 2018 assumed 0.406 × 10⁻⁹ per year × 31-year generations, and call it highly uncertain. The mammal average is 0.80 × 10⁻⁸ (Bergeron et al. 2023). |
+
+### Versions per gene, with and without mutation
+
+Cat kind at 1,149 generations (4,365 years at 3.8 years per generation). "Founder only" is the
+same count ignoring the new mutations, which is what the recombination-only model can give.
+
+| Cat scenario | Species | Across the kind: founder only → with mutation (max) | Inside one species: founder only → with mutation |
+|---|---|---|---|
+| 37 lineages of 50 | 37 | 3.5 → 9.9 (18) | 1.00 → 1.09 |
+| 37 lineages of 150 | 37 | 3.5 → 16.4 (30) | 1.04 → 1.34 |
+| 37 lineages of 500 | 37 | 3.6 → 34.4 (54) | 1.58 → 2.36 |
+| 32 nested lineages of 150, splits every 10 gens | 32 | 3.3 → 14.3 (24) | 1.03 → 1.32 |
+| 32 nested lineages of 500, splits every 10 gens | 32 | 3.4 → 30.3 (47) | 1.40 → 2.20 |
+| 32 nested lineages of 50, splits every 50 gens | 32 | 2.6 → 7.6 (15) | 1.00 → 1.09 |
+| one population of 1,000 | 1 | 2.2 → 4.1 (11) | 2.2 → 4.1 |
+
+Mouse (6,250 generations, 4,500 years) and elephant (180 generations, 4,500 years):
+
+| Scenario | Species | Across the kind: founder only → with mutation | Inside one species |
+|---|---|---|---|
+| Mouse, 16 lineages of 100 | 16 | 3.4 → 9.5 | 1.00 → 1.12 |
+| Mouse, 16 lineages of 400 | 16 | 3.3 → 14.9 | 1.00 → 1.50 |
+| Mouse, 8 lineages of 1,000 | 8 | 3.0 → 13.5 | 1.08 → 2.23 |
+| Mouse, nested, 200 per lineage | 4 | 1.7 → 14.3 | 1.00 → 1.25 |
+| Mouse, one population of 1,000 | 1 | 1.1 → 2.6 | 1.1 → 2.6 |
+| Elephant, 16 lineages of 25 | 16 | 3.4 → 4.4 | 1.05 → 1.11 |
+| Elephant, 16 lineages of 100 | 16 | 3.5 → 7.4 | 1.81 → 2.03 |
+| Elephant, 16 lineages of 200 | 1 | 3.6 → 9.8 | 2.37 → 2.75 |
+| Elephant, one population of 1,000 | 1 | 3.4 → 5.2 | 3.4 → 5.2 |
+
+What this shows:
+
+- **Inside a species, mutation barely moves the count.** Sorting drives each lineage toward one
+  version per gene, and in 4,500 years mutation adds a fraction of a version back. Real species
+  carry dozens of versions of a typical gene.
+- **Across the kind, the count rises** because each lineage collects its own rare new
+  versions, but it stays in the tens. It is highest when lineages are larger, which is exactly
+  when founder variation sorts least, so the two goals pull against each other.
+- **Species counts are the same as without mutation.** Isolated lineages sort as before; the
+  new mutations are too few to change which lineages are diagnosable.
+
+### How much mutation adds to divergence
+
+Between cat lineages after 4,365 years, sorted founder variation gives 0.9–1.2% divergence and
+new mutations add **0.002%**, about one part in 600 (figure 9, panel D). Each cat lineage fixes
+about 0.0005–0.0009% new mutations of its own, i.e. roughly 1,000–21,000 across the genome
+depending on lineage size, against about 50 million founder differences. Two cat lineages
+differ by a new fixed mutation in roughly 1 gene (10 kb) in 10. Mouse lineages gain 0.007% new
+divergence in 6,250 generations against 0.63% from sorting; elephant lineages gain 0.0004%.
+
+The earlier estimate in the caveats (about 0.001% per copy at the cat rate) holds: rate ×
+generations = 0.00099%, and the simulated lineages fix about half to most of that.
+
+### Simulated substitution rate vs published long-term rates
+
+For neutral mutations the substitution rate equals the mutation rate once a population is
+older than about 4N generations, and the runs reproduce that (figure 9, panel C).
+
+| Animal | Simulated substitutions per site per year, per lineage | Published long-term rate |
+|---|---|---|
+| Mouse (lineages of 100) | 7.0 × 10⁻⁹ | ~7.1 × 10⁻⁹ (mouse–rat, ~17% divergence over ~12 million years; Lindsay et al. 2019) |
+| Cat (lineages of 50–150) | 1.1–1.9 × 10⁻⁹ (approaching 2.3 × 10⁻⁹ = u ÷ 3.8 yr) | ~1.5 × 10⁻⁹ (cat–tiger, 1.2–2.1; Wang et al. 2022) |
+| Elephant (lineages of 25) | 0.2 × 10⁻⁹ (approaching 0.5 × 10⁻⁹) | none independent: published elephant dates are computed from an assumed rate |
+
+So the simulation's own fixation rate per year matches the published long-term rates for mouse
+and cat. The difference is time: at those rates, mouse–rat divergence (17%) and cat–tiger
+divergence (a few percent) take millions of years; 4,500 years gives a few thousandths of a
+percent.
+
+### What mutation rate would reach today's counts?
+
+Cat, 37 lineages of 150, at 1,149 generations, with the rate raised:
+
+| Rate | Across the kind | Inside one species | New-mutation divergence between lineages |
+|---|---|---|---|
+| measured (0.86 × 10⁻⁸) | 16 | 1.3 | 0.002% |
+| 10× | 120 | 3.7 | 0.02% |
+| 100× | 740 | 20 | 0.2% |
+| 1,000× | 3,200 (sample limit 7,400) | 87 | 2.0% |
+
+A 10,000× run was set up but stopped after more than an hour; the 1,000× run already answers
+the question.
+
+Today: a typical human gene has about 50 versions in 57 genomes (Hoehe et al. 2014), and
+HLA-A, -B and -C have 9,457, 11,328 and 9,580 named alleles (IPD-IMGT/HLA). In cats, 20
+domestic cats alone carried 32 FLA class I and 16 FLA-DRB alleles (Okano et al. 2020).
+
+To reach a typical gene's 50 versions inside each species in 4,365 years takes roughly **300 to
+1,000 times** the measured cat rate. At 1,000× every cat would carry about 20,000 new mutations
+per generation instead of about 20, and the new mutations alone would make lineages 2%
+divergent, as much as the founder variation. HLA-sized numbers also need balancing selection,
+which this model does not include.
+
 ## Figures
 
 | File | Shows |
@@ -352,6 +485,7 @@ lineages with tiger- and lion-like heterozygosity. Three things it cannot give b
 | `fig6_optional_selection.png` | assortative mating and a heterozygosity penalty |
 | `fig7_mouse_vs_elephant.png` | mouse-like and elephant-like genomes over 4,500 years |
 | `fig8_cat_kind.png` | the cat kind over 4,365 years |
+| `fig9_mutation.png` | with mutation: versions per gene across the kind and inside a species, substitutions vs rate × time, and how much of the divergence between cat lineages is new mutation |
 
 ## Caveats
 
@@ -359,9 +493,12 @@ lineages with tiger- and lion-like heterozygosity. Three things it cannot give b
   not real genomes. Real founder variation would be in linkage blocks, which would make sorting
   more like the low-recombination runs.
 - **The elephant map is a proxy.** No elephant genetic map has been published.
-- **No mutation, gene conversion or selection on traits.** Over a few thousand generations the
-  mutations a real lineage would add are tiny compared with 1–2% founder heterozygosity (cat
-  rate 0.86 × 10⁻⁸ per site per generation × 1,149 generations ≈ 0.001% per copy).
+- **Mutation is in a separate set of runs.** The main results have no mutation. The mutation
+  runs (see [With mutation](#with-mutation-december-2026-rerun)) confirm that it adds about
+  0.001% per copy in 4,365 years. They cover 500 windows of 10 kb, assume neutral mutations
+  and no balancing selection, use a proxy rate for elephant, and count versions in samples of
+  200 copies per lineage, so a kind-wide count cannot exceed 7,400. There is still no gene
+  conversion or selection on traits.
 - **Ideal isolation.** Demes are perfectly isolated unless migration is turned on, and constant
   in size after regrowth. Any gene flow slows or stops sorting.
 - **"Species" here means diagnosable by fixed genetic differences**, not reproductive isolation.
@@ -394,6 +531,18 @@ lineages with tiger- and lion-like heterozygosity. Three things it cannot give b
 - Segura J. et al. 2013. Evolution of recombination in eutherian mammals. *Proc R Soc B*.
 - Palkopoulou E. et al. 2018. A comprehensive genomic history of extinct and living elephants.
   *PNAS* (genome size 3.2 Gb).
+- Uchimura A. et al. 2015. Germline mutation rates and the long-term phenotypic effects of
+  mutation accumulation in wild-type laboratory mice. *Genome Research* 25:1125.
+- Lindsay S.J. et al. 2019. Similarities and differences in patterns of germline mutation
+  between mice and humans. *Nature Communications* 10:4053.
+- Bergeron L.A. et al. 2023. Evolution of the germline mutation rate across vertebrates.
+  *Nature* 615:285.
+- Hoehe M.R. et al. 2014. Multiple haplotype-resolved genomes reveal population patterns of
+  gene and protein diplotypes. *Nature Communications* 5:5569.
+- Robinson J. et al. IPD-IMGT/HLA Database, release 3.66 statistics (HLA-A 9,457, HLA-B
+  11,328, HLA-C 9,580 alleles).
+- Okano M. et al. 2020. *Frontiers in Genetics* 11:750 (feline leukocyte antigen alleles in
+  domestic cats).
 
 ## License
 

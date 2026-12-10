@@ -25,6 +25,7 @@ import numpy as np
 from . import core
 from .core import GenomeConfig, Deme
 from . import metrics as mt
+from . import mutation
 
 
 @dataclass
@@ -50,6 +51,10 @@ class SimConfig:
     assort_start: int = 2          # generation from which d_max applies (the founders must mate)
     het_crit: float = 1.0
     het_sel: float = 0.0
+    # new mutations (infinite sites, neutral; see mutation.py).  0 = recombination only.
+    mut_rate: float = 0.0          # per bp per generation
+    mut_window_bp: float = 1e4     # length of the gene window at each marker
+    mut_windows: int = None        # number of markers carrying a window (None = all)
     # measurement
     checkpoints: list = None
     sample_total: int = 160
@@ -80,9 +85,11 @@ def _sample(demes, total, rng):
     return np.concatenate(pops), np.array(idx)
 
 
-def measure(gen, demes, founders, cfg: SimConfig, rng, H0, keep_matrix=False):
+def measure(gen, demes, founders, cfg: SimConfig, rng, H0, keep_matrix=False, mm=None):
     al, na = founders.alleles, founders.n_alleles
     rec = dict(gen=gen, n_demes=len(demes), N=int(sum(d.n for d in demes)))
+    if mm is not None:
+        rec.update(mutation.measure(demes, mm))
     freqs = [mt.group_freqs(d.pop, al, na) for d in demes]
     allpop = np.concatenate([d.pop for d in demes])
     gf = mt.group_freqs(allpop, al, na)
@@ -163,6 +170,17 @@ def run(cfg: SimConfig):
     if cfg.scenario == "star":
         target0 = max(cfg.deme_size, cfg.n_demes * cfg.n_found)
     demes = [Deme(pop0, np.array([0, 1], dtype=np.int8), target0, "", 0)]
+    mm = None
+    if cfg.mut_rate > 0:
+        if cfg.m > 0 or cfg.d_max > 0 or cfg.het_sel > 0:
+            raise ValueError("mutation is implemented for isolated demes with random mating only")
+        M = G.n_markers
+        if cfg.mut_windows and cfg.mut_windows < M:
+            win = np.sort(rng.choice(M, cfg.mut_windows, replace=False))
+        else:
+            win = np.arange(M)
+        mm = mutation.MutModel(cfg.mut_rate, cfg.mut_window_bp, win, G.genome_size_bp, rng)
+        mutation.init_deme(demes[0])
     cps = cfg.checkpoints or default_checkpoints(cfg.n_generations)
     cps = set(cps)
     trees_at = set(cfg.trees_at or [])
@@ -171,7 +189,7 @@ def run(cfg: SimConfig):
     extinct = False
     for gen in range(cfg.n_generations + 1):
         if gen in cps or gen in trees_at:
-            rec = measure(gen, demes, founders, cfg, rng, H0, keep_matrix=gen in trees_at)
+            rec = measure(gen, demes, founders, cfg, rng, H0, keep_matrix=gen in trees_at, mm=mm)
             if gen in trees_at:
                 snapshots[gen] = {k: rec.pop(k) for k in list(rec) if k.startswith("_")}
             history.append(rec)
@@ -198,13 +216,21 @@ def run(cfg: SimConfig):
         core.migrate(demes, cfg.m, rng)
         # --- reproduction ---
         for d in demes:
+            if mm is not None:
+                n_off = core.next_size(d.n, d.target, cfg.growth)
+                mutation.step(d, founders, G, mm, n_off, rng)
+                d.sexes = core.alternate_sexes(d.n, rng)
+                continue
             dm = cfg.d_max if gen >= cfg.assort_start else 0.0
             core.step_deme(d, founders, G, cfg.growth, rng, dm, 20, cfg.het_crit, cfg.het_sel)
         demes = [d for d in demes if d.n >= 2]
         if not demes:
             extinct = True
             break
-    return dict(config=_cfg_dict(cfg), history=history, snapshots=snapshots, H0=H0,
+    extra = {}
+    if mm is not None:
+        extra = dict(mut_L_sim_bp=mm.L, mut_U_per_gamete=mm.U, mut_n_windows=len(mm.windows))
+    return dict(config=_cfg_dict(cfg), history=history, snapshots=snapshots, H0=H0, **extra,
                 extinct=extinct, runtime_s=time.time() - t0)
 
 

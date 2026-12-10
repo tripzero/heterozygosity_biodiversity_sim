@@ -19,6 +19,14 @@ Experiments
               (elephant 25 yr/generation = 180 generations; mouse 0.72 yr = 6,250 generations)
   elephant50  elephant-like genome, 50 isolated herds founded at generation 3 (one per fossil
               Elephantidae species), herd size 50..200, 180 generations = 4,500 years
+
+With new mutations (results in results/mut_*; the recombination-only results are untouched):
+  mut_cat      the cat-kind runs again, with the cat germline mutation rate 0.86e-8 per bp
+               per generation (Wang et al. 2022)
+  mut_species  mouse (5.4e-9, Uchimura et al. 2015) and elephant (1.26e-8, proxy: Palkopoulou
+               et al. 2018's assumed 0.406e-9 per year x 31-year generation)
+  mut_rates    37 cat lineages of 150 at 10x, 100x, 1,000x and 10,000x the cat rate, to see what
+               rate gives dozens or thousands of versions per gene
 """
 import os
 import sys
@@ -33,6 +41,9 @@ import numpy as np
 from recsim.core import GenomeConfig
 from recsim.scenarios import SimConfig, run, default_checkpoints
 from recsim.genomes import mouse_like, elephant_like, cat_like
+
+MU = {"cat": 0.86e-8, "mouse": 5.4e-9, "elephant": 1.26e-8}
+MUT_WINDOWS = 500        # 10-kb gene windows at 500 random markers (5 Mb simulated sequence)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 BASE_G = dict(n_chrom=20, markers_per_chrom=100, map_length_M=1.0)
@@ -147,6 +158,43 @@ def jobs_for(name):
                               scenario="hierarchical", n_levels=5, split_interval=iv, first_split=3,
                               deme_size=n, n_found=10, n_generations=NG, checkpoints=cps,
                               seed=1600 + s, trees_at=[1149] if (s == 0 and n == 150) else None)))
+    if name == "mut_cat":
+        NG = 2183
+        cps = sorted(set(default_checkpoints(NG, 40)) | {873, 1149, NG})
+        mk = dict(mut_rate=MU["cat"], mut_windows=MUT_WINDOWS, checkpoints=cps, n_generations=NG)
+        J.append((name, "cat_pan_K1000_s0", SimConfig(genome=cat_like(), scenario="panmictic",
+                  K=1000, seed=2400, **mk)))
+        for n, reps in ((50, 2), (150, 2), (500, 1)):
+            for s in range(reps):
+                J.append((name, f"cat_star37_n{n}_s{s}", SimConfig(genome=cat_like(), scenario="star",
+                          n_demes=37, deme_size=n, n_found=10, g_split=3, seed=2500 + s, **mk)))
+        for iv, n in ((10, 150), (50, 150), (50, 50), (10, 500)):
+            J.append((name, f"cat_hier32_iv{iv}_n{n}_s0", SimConfig(genome=cat_like(),
+                      scenario="hierarchical", n_levels=5, split_interval=iv, first_split=3,
+                      deme_size=n, n_found=10, seed=2600, **mk)))
+    if name == "mut_rates":
+        NG = 2183
+        cps = sorted(set(default_checkpoints(NG, 30)) | {873, 1149, NG})
+        for mult, nw in ((10, 300), (100, 60), (1000, 15), (10000, 4)):
+            J.append((name, f"cat_star37_n150_x{mult}_s0", SimConfig(genome=cat_like(), scenario="star",
+                      n_demes=37, deme_size=150, n_found=10, g_split=3, n_generations=NG,
+                      mut_rate=MU["cat"] * mult, mut_windows=nw, checkpoints=cps, seed=2700)))
+    if name == "mut_species":
+        for sp, gfun, budget in (("elephant", elephant_like, 180), ("mouse", mouse_like, 6250)):
+            cps = sorted(set(default_checkpoints(budget, 40)) | {budget})
+            mk = dict(mut_rate=MU[sp], mut_windows=MUT_WINDOWS, checkpoints=cps, n_generations=budget)
+            J.append((name, f"{sp}_pan_K1000_s0", SimConfig(genome=gfun(), scenario="panmictic",
+                      K=1000, seed=2800, **mk)))
+            sizes = ((25, 2), (50, 2), (100, 2), (200, 2)) if sp == "elephant" else ((100, 2), (400, 1), (1000, 1))
+            for n, reps in sizes:
+                nd = 8 if n >= 1000 else 16
+                for s in range(reps):
+                    J.append((name, f"{sp}_star_n{n}_s{s}", SimConfig(genome=gfun(), scenario="star",
+                              n_demes=nd, deme_size=n, n_found=10, g_split=3, seed=2900 + s, **mk)))
+            iv, n = (30, 50) if sp == "elephant" else (1000, 200)
+            J.append((name, f"{sp}_hier_iv{iv}_n{n}_s0", SimConfig(genome=gfun(), scenario="hierarchical",
+                      n_levels=5, split_interval=iv, first_split=3, deme_size=n, n_found=10,
+                      seed=3000, **mk)))
     return J
 
 

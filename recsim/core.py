@@ -260,6 +260,12 @@ class Deme:
     target: int                # carrying capacity of this deme
     name: str = "root"         # binary path in a fission tree, e.g. "0110"
     born: int = 0              # generation the deme was founded
+    # new mutations (see mutation.py); None when mutation is off
+    mut: object = None
+    mwin: object = None
+    mr: object = None
+    fwin: object = None
+    fr: object = None
 
     @property
     def n(self):
@@ -300,14 +306,22 @@ def split_deme(deme: Deme, n_found: int, rng: np.random.Generator, gen: int):
         a, b = idx[:half], idx[half:] if deme.n - half >= 2 else idx[:half]
     kids = []
     for tag, sel in (("0", a), ("1", b)):
-        kids.append(Deme(deme.pop[sel].copy(), alternate_sexes(len(sel), rng), deme.target,
-                         deme.name + tag, gen))
+        k = Deme(deme.pop[sel].copy(), alternate_sexes(len(sel), rng), deme.target,
+                 deme.name + tag, gen)
+        if deme.mut is not None:
+            from . import mutation
+            mutation.copy_into(k, deme, sel)
+        kids.append(k)
     return kids
 
 
 def found_deme(source: Deme, n_found: int, target: int, name: str, rng, gen: int) -> Deme:
     sel = rng.choice(source.n, size=min(n_found, source.n), replace=False)
-    return Deme(source.pop[sel].copy(), alternate_sexes(len(sel), rng), target, name, gen)
+    k = Deme(source.pop[sel].copy(), alternate_sexes(len(sel), rng), target, name, gen)
+    if source.mut is not None:
+        from . import mutation
+        mutation.copy_into(k, source, sel)
+    return k
 
 
 def migrate(demes, m: float, rng: np.random.Generator):

@@ -511,6 +511,124 @@ if cat:
     summary["cat_kind"] = csum
     summary["cat_kind_Ne_needed_for_modern_het"] = need
 
+# ---------------------------------------------------------------------------
+# Figure 9: with new mutations (results/mut_*)
+# ---------------------------------------------------------------------------
+MU = {"cat": 0.86e-8, "mouse": 5.4e-9, "elephant": 1.26e-8}
+GTY = {"cat": 3.8, "mouse": 0.72, "elephant": 25.0}
+mc, ms, mr = load("mut_cat"), load("mut_species"), load("mut_rates")
+if mc or ms or mr:
+    def sp_of(key):
+        return key.split("_")[0]
+
+    def at_gen(runs, field, gen):
+        g, y = series(runs, field)
+        i = min(int(np.searchsorted(g, gen)), len(g) - 1)
+        return float(np.nanmean(y[:, i])), int(g[i])
+
+    msum = {}
+    for exp, R in (("mut_cat", mc), ("mut_species", ms), ("mut_rates", mr)):
+        for key, runs in R.items():
+            sp = sp_of(key)
+            cfg0 = runs[0]["config"]; G_ = cfg0["genome"]
+            pv = G_["real_variable_sites"] / G_["genome_size_bp"]
+            fh = G_["founder_het"]
+            gens = {"cat": [873, 1149, 2183]}.get(sp, [cfg0["n_generations"]])
+            if exp == "mut_rates":
+                gens = [1149]
+            out = {}
+            for gen in gens:
+                r_ = {}
+                for f_ in ("genes_alleles_kind", "genes_alleles_kind_founder_only", "genes_alleles_kind_max",
+                           "genes_alleles_kind_p99", "genes_alleles_lineage", "genes_alleles_lineage_founder_only",
+                           "mut_fixed_per_site", "mut_fixed_genome", "mut_het_site_within", "mut_div_between",
+                           "mut_fixed_diff_between", "H_obs_within", "deme_mean_dist", "n_species_demes",
+                           "n_species_sample", "genes_copies_sampled", "mut_seg_per_deme"):
+                    try:
+                        r_[f_], gg = at_gen(runs, f_, gen)
+                    except Exception:
+                        pass
+                r_["gen"] = gg
+                r_["years_at_%gyr" % GTY[sp]] = gg * GTY[sp]
+                r_["founder_het_left_pct"] = r_.get("H_obs_within", np.nan) * fh * 100
+                r_["new_mut_het_pct"] = r_.get("mut_het_site_within", np.nan) * 100
+                r_["founder_divergence_pct"] = r_.get("deme_mean_dist", np.nan) * pv * 100
+                r_["new_mut_divergence_pct"] = r_.get("mut_div_between", np.nan) * 100
+                r_["substitutions_per_site_per_generation"] = r_.get("mut_fixed_per_site", np.nan) / max(gg, 1)
+                r_["substitutions_per_site_per_year"] = r_["substitutions_per_site_per_generation"] / GTY[sp]
+                r_["mutation_rate"] = cfg0["mut_rate"]
+                out[str(gen)] = r_
+            msum[f"{exp}/{key}"] = out
+    summary["mutation"] = msum
+
+    fig, ax = plt.subplots(2, 2, figsize=(12, 8.5))
+    gt = GTY["cat"]
+    cols = {"50": "#1b9e77", "150": "#7570b3", "500": "#d95f02", "1000": "k"}
+    for key, runs in sorted(mc.items()):
+        n = key.split("_n")[-1] if "_n" in key else "1000"
+        if "_pan_" in key:
+            n, lab = "1000", "one population of 1,000"
+        elif "star" in key:
+            lab = f"37 lineages of {n}"
+        else:
+            lab = f"32 nested lineages of {n}, splits every {runs[0]['config']['split_interval']} gens"
+        ls = "-" if ("star" in key or "_pan_" in key) else ("--" if "iv10" in key else ":")
+        g, A = series(runs, "genes_alleles_kind"); _, F = series(runs, "genes_alleles_kind_founder_only")
+        _, Al = series(runs, "genes_alleles_lineage")
+        yrs = np.maximum(g, 0.5) * gt
+        ax[0, 0].plot(yrs, np.nanmean(A, 0), color=cols[n], ls=ls, label=lab)
+        ax[0, 0].plot(yrs, np.nanmean(F, 0), color=cols[n], ls=ls, lw=0.6, alpha=0.6)
+        ax[0, 1].plot(yrs, np.nanmean(Al, 0), color=cols[n], ls=ls, label=lab)
+    rc = plt.get_cmap("magma")
+    for i, (key, runs) in enumerate(sorted(mr.items(), key=lambda kv: kv[1][0]["config"]["mut_rate"])):
+        mult = runs[0]["config"]["mut_rate"] / MU["cat"]
+        g, A = series(runs, "genes_alleles_kind"); _, Al = series(runs, "genes_alleles_lineage")
+        yrs = np.maximum(g, 0.5) * gt
+        lab = f"37 lineages of 150, {mult:,.0f}x the cat mutation rate"
+        ax[0, 0].plot(yrs, np.nanmean(A, 0), color=rc(0.2 + 0.18 * i), lw=1.6, label=lab)
+        ax[0, 1].plot(yrs, np.nanmean(Al, 0), color=rc(0.2 + 0.18 * i), lw=1.6, label=lab)
+    for a in (ax[0, 0], ax[0, 1]):
+        a.axhline(4, color="grey", lw=0.8); a.text(1, 4.4, "founders: at most 4", fontsize=7, color="grey")
+        a.axhline(11328, color="crimson", lw=0.8); a.text(0.99, 12500, "HLA-B in humans today: 11,328", fontsize=7, color="crimson", ha="right", transform=a.get_yaxis_transform())
+        a.axhline(50, color="#555", lw=0.8, ls="--"); a.text(1, 56, "typical human gene: ~50 haplotypes in 57 genomes", fontsize=7, color="#555")
+        a.set_yscale("log"); a.set_xscale("log"); a.set_ylim(0.8, 3e4)
+        a.set_xlabel("years since the founding pair (3.8 yr per generation)")
+        a.axvline(4365, color="crimson", ls="--", lw=1)
+    ax[0, 0].set_ylabel("versions of a 10 kb gene (mean over genes)")
+    ax[0, 0].set_title("A. Versions per gene across the whole cat kind\n(thin = founder copies only, no mutation)")
+    ax[0, 1].set_title("B. Versions per gene within one lineage (species)")
+    ax[0, 0].legend(fontsize=6, loc="upper left", bbox_to_anchor=(0, 0.93))
+    # C: substitutions accumulated per lineage vs expectation u*t
+    for sp, R in (("cat", mc), ("mouse", ms), ("elephant", ms)):
+        keys = [k for k in R if k.startswith(sp + "_") and "_star" in k]
+        for j, key in enumerate(sorted(keys)):
+            g, y = series(R[key], "mut_fixed_per_site")
+            ax[1, 0].plot(np.maximum(g, 1), np.nanmean(y, 0), color={"cat": "#7570b3", "mouse": "#2f6db3", "elephant": "#b5413b"}[sp],
+                          alpha=0.4 + 0.15 * j, lw=1, label=f"{sp}, {key.split('_')[-1]}" if True else None)
+        gg = np.geomspace(1, 7000, 50)
+        ax[1, 0].plot(gg, MU[sp] * gg, color="k", lw=0.7, ls=":")
+    ax[1, 0].set_xscale("log"); ax[1, 0].set_yscale("log"); ax[1, 0].set_ylim(1e-9, 1e-4)
+    ax[1, 0].set_xlabel("generations"); ax[1, 0].set_ylabel("new mutations fixed per site, per lineage")
+    ax[1, 0].set_title("C. Substitutions per lineage (dotted: mutation rate x generations)")
+    ax[1, 0].legend(fontsize=5.5, ncol=2)
+    # D: divergence between lineages at 4,365 years (cat, 3.8 yr): founder part vs new-mutation part
+    names, fpart, mpart = [], [], []
+    for key in sorted(mc):
+        if "_pan_" in key:
+            continue
+        r_ = msum[f"mut_cat/{key}"]["1149"]
+        names.append(key.replace("cat_", "").replace("_s", ""))
+        fpart.append(r_["founder_divergence_pct"]); mpart.append(r_["new_mut_divergence_pct"])
+    x = np.arange(len(names))
+    ax[1, 1].bar(x, fpart, color="#999", label="sorted founder variation")
+    ax[1, 1].bar(x, mpart, bottom=fpart, color="crimson", label="new mutations")
+    ax[1, 1].axhline(2.0, color="k", lw=0.8); ax[1, 1].text(-0.4, 2.03, "founders' 2%", fontsize=7)
+    ax[1, 1].set_xticks(x); ax[1, 1].set_xticklabels(names, rotation=30, ha="right", fontsize=7)
+    ax[1, 1].set_ylabel("mean divergence between lineages (% of sites)")
+    ax[1, 1].set_title("D. Cat lineages after 4,365 years at 3.8 yr/generation")
+    ax[1, 1].legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig9_mutation.png")); plt.close(fig)
+
 summary["generation_budget_4500yr"] = BUDGET
 with open(os.path.join(RES, "summary.json"), "w") as f:
     json.dump(summary, f, indent=1, default=lambda x: None if x != x else x)
