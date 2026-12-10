@@ -1,5 +1,23 @@
 # Recombination-only sorting from one heterozygous founding pair
 
+## Abstract
+
+The "created heterozygosity" model proposes that many species descend from one founding pair
+within about 4,500 years, the differences between them coming mostly from sorting the pair's
+original heterozygosity rather than from new mutations. This project tests that idea with a
+forward simulation. It starts from one diploid pair, passes chromosomes through meiosis with
+real crossing-over on mouse, elephant and cat genetic maps, and tracks heterozygosity, fixed
+differences, species counts and tree shape. Sorting gives as many diagnosable lineages as there
+are isolated populations, but only if each is isolated before its variation fixes and stays
+small: a lineage of *n* breeding animals becomes diagnosable after about 1.25 × *n*
+generations. In 4,500 years that allows mouse lineages of up to about 5,000 animals but
+elephant lineages of under about 140. One randomly mating population never split at any size,
+and a nested tree appeared only when the splits themselves were nested. For the cat kind (2%
+founder heterozygosity, 37 lineages, 4,365 years), 37 species with tiger-like heterozygosity
+need every lineage isolated within the first few generations and held near 150 breeding cats,
+and the lineages then differ at 1.1–1.3% of sites, not 2%. Adding mutation at published rates
+changes these results very little.
+
 This project asks one question with a simulation: **if a single founding pair carries a lot of
 heterozygosity, can recombination and drift alone (no new mutations) sort that variation into
 many distinct, nested groups, and how fast?** The framing is the "created heterozygosity" idea
@@ -505,6 +523,40 @@ which this model does not include.
   Nothing in the model makes two sorted lineages unable to interbreed.
 - The 2% founder heterozygosity for the cat is derived from Jeanson's numbers (see below); his
   own felid fold-drop results were not checked against the original paper's results section.
+
+## Conclusion
+
+Within this model, one heterozygous pair can give rise to many diagnosable lineages in 4,500
+years. Whether it does depends on the populations' history, not on recombination or on how
+heterozygous the founders were:
+
+- **Isolation has to come first, and early.** Sorting turns variation that already exists into
+  fixed differences between populations that are already separate. It never split a
+  population: one randomly mating population stayed one species at every size tried, so every
+  species here comes from an isolation event the model was given.
+- **Each lineage has to stay small for the whole time.** Becoming diagnosable takes about
+  1.25 × *n* generations, so the generations available set the largest lineage: about 5,000
+  for mice, about 140 for elephants, and near 150 for cats if they are also to end with
+  tiger-like heterozygosity. Fifty isolated elephant herds became 50 species only at herd sizes
+  of 100 or fewer (`results/elephant50/`: 50 of 50 at 50 and 100 animals, 44–49 at 140, and 1
+  at 200).
+- **Nesting only records the order of separation.** A nested tree appears when lineages split
+  in stages, each before the earlier group had fixed. Splits after fixation leave no trace, and
+  splitting all at once gives a star.
+- **Sorting limits how different the lineages become.** Lineages that fix the same founder
+  copy of a stretch of chromosome do not differ there, so they end up differing at a fraction
+  of the founders' heterozygosity: 1.1–1.3% of sites from a 2% cat founder.
+- **Mutation at measured rates does not make up the difference.** Over 4,365 years it adds
+  about 0.002% divergence between cat lineages and leaves 1–2 versions of a typical gene inside
+  each species, against about 50 for a typical human gene today. Reaching that would take 300
+  to 1,000 times the measured cat mutation rate.
+
+So the arithmetic of sorting does not rule the model out, but it ties it to a specific history:
+dozens of small, completely isolated populations founded within the first few generations and
+kept small for thousands of years. That history leaves species with little variation of their
+own and with less divergence between them than the founders started with. Whether real
+populations had such a history, judged by their sizes, gene flow and the order of species in
+the fossil record, is a question this simulation does not answer.
 
 ## Sources
 
